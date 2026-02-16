@@ -51,15 +51,31 @@ function verifica() {
         userNumbers.push(Number(input[i].value)); //.value legge il valore inserito dall’utente / Number() converte il valore in numero (perché di default è una stringa) / push aggiunge il numero all’array userNumbers
     }
 
-    let correct = true;
+   
+    let risultato = true;
+    const numeriIndovinati = []; 
+
     for (let i = 0; i < numeriArray.length; i++) {
-        if (!userNumbers.includes(numeriArray[i])) { // includes() verifica se un elemento è presente in un array / inquasto caso se il numero generato non è presente tra quelli inseriti dall'utente, allora correct diventa false e si esce dal ciclo con break
-            risultato = false;
-            break; //Ferma il ciclo, perché non serve controllare gli altri numeri dato chel'utente ha già sbagliato dal momento che è entrato nel ciclo
+       // if (!userNumbers.includes(numeriArray[i])) { // includes() verifica se un elemento è presente in un array / inquasto caso se il numero generato non è presente tra quelli inseriti dall'utente, allora correct diventa false e si esce dal ciclo con break
+       //     risultato = false;
+       //    break; //Ferma il ciclo, perché non serve controllare gli altri numeri dato chel'utente ha già sbagliato dal momento che è entrato nel ciclo
+       //}
+        if (userNumbers.includes(numeriArray[i])) {
+            numeriIndovinati.push(numeriArray[i]); // salva i numeri indovinati
+        } else {
+            risultato = false; 
         }
     }
-
+    
+    //const messaggio = document.getElementById("message");
+    //messaggio.textContent = risultato ? "Hai indovinato tutti i numeri" : "Non hai indovinato tutti i numeri"; // .textContent legge o modifica il testo contenuto dentro un elemento
 
     const messaggio = document.getElementById("message");
-    messaggio.textContent = risultato ? "Hai indovinato tutti i numeri" : "Non hai indovinato tutti i numeri"; // .textContent legge o modifica il testo contenuto dentro un elemento
+    if (risultato) {
+        messaggio.textContent = "Hai indovinato tutti i numeri!";
+    } else if (numeriIndovinati.length > 0) {
+        messaggio.textContent = `Hai indovinato ${numeriIndovinati.length} N: ${numeriIndovinati}`;
+    } else {
+        messaggio.textContent = "Non hai indovinato nessun numero";
+    }
 }
