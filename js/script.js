@@ -38,3 +38,28 @@ setTimeout(function() {
   const numDaInserire = document.getElementById("answers-form");
   numDaInserire.style.display = "block"; // mostro i campi di input
 }, 5000);
+
+
+
+// prendo i numeri inseriti dall'utente e li confronto con quelli generati
+
+function verifica() {
+    const input = document.querySelectorAll("#input-group input"); //  querySelectorAll ritorna tutti gli input come lista, permettendo di leggerli tutti / seleziona tutti gli input dentro l’elemento con id input-group 
+    const userNumbers = []; // creo un array vuoto per salvare i numeri inseriti dall'utente
+
+    for (let i = 0; i < input.length; i++) { // ciclo for per leggere tutti gli input
+        userNumbers.push(Number(input[i].value)); //.value legge il valore inserito dall’utente / Number() converte il valore in numero (perché di default è una stringa) / push aggiunge il numero all’array userNumbers
+    }
+
+    let correct = true;
+    for (let i = 0; i < numeriArray.length; i++) {
+        if (!userNumbers.includes(numeriArray[i])) { // includes() verifica se un elemento è presente in un array / inquasto caso se il numero generato non è presente tra quelli inseriti dall'utente, allora correct diventa false e si esce dal ciclo con break
+            risultato = false;
+            break; //Ferma il ciclo, perché non serve controllare gli altri numeri dato chel'utente ha già sbagliato dal momento che è entrato nel ciclo
+        }
+    }
+
+
+    const messaggio = document.getElementById("message");
+    messaggio.textContent = risultato ? "Hai indovinato tutti i numeri" : "Non hai indovinato tutti i numeri"; // .textContent legge o modifica il testo contenuto dentro un elemento
+}
